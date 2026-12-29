@@ -1,0 +1,16 @@
+[Unit]
+Description=GR photo upload watcher (rclone)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/gr-sync
+Environment=GR_RCLONE_REMOTE=gphotos
+Environment=GR_RCLONE_ALBUM=GR-Camera
+ExecStart=/usr/bin/python3 /home/pi/gr-sync/upload.py
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

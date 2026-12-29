@@ -1,0 +1,7 @@
+camera.json
+*.log
+uploaded.json
+archive/
+incoming/
+__pycache__/
+.env
